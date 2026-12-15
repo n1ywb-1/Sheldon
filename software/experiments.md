@@ -43,6 +43,26 @@ Pass criteria:
 - measurable throughput
 - repeatable numerical correctness
 
+## Experiment S3A - Nouveau GLES compute probe
+
+Status: **in progress / hardware dispatch failed**
+
+Observed:
+
+- EGL exposes NVD9 as a hardware-backed device.
+- GLES 3.1 compute source compiled and linked.
+- SSBO allocation, bind, bind-base, buffer upload, and synchronization reported `NO_ERROR`.
+- `glDispatchCompute` returned `GL_INVALID_OPERATION`.
+- Explicit `glFinish` and memory-barrier calls did not change the dispatch error.
+- The probe is retained at `scripts/probe_nouveau_compute.py`.
+
+Next isolation steps:
+
+1. Compare OpenGL 4.3 core context dispatch with the current EGL/GLES 3.1 context.
+2. Test a zero-output compute shader to isolate shader/dispatch support from SSBO readback.
+3. Verify the compute shader build in native C instead of Python ctypes.
+4. Test Mesa matrix and shader output without installing a proprietary driver.
+
 ## Experiment S4 - Tiny classifier
 
 Train or distill a tiny binary classifier on labeled command output.

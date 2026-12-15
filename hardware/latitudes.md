@@ -21,6 +21,12 @@
 - Current driver: Nouveau
 - PCIe uses a discrete PCIe device BAR; the GPU is not unified RAM
 - No CUDA/OpenCL/Vulkan hardware-backed compute was exposed in the initial inventory
+- PCIe negotiated 2.5 GT/s (Gen1) at 16 lanes
+- GPU runtime power state can suspend; EGL wake changes it to `active`
+- NVD9 OpenGL 4.3/ES 3.1 renderer is exposed through EGL/Nouveau
+- An initial GLES 3.1 compute shader compiled and linked on NVD9
+- The first SSBO dispatch returned `GL_INVALID_OPERATION (0x502)`
+- The failure is not yet assigned to shader support, SSBO support, EGL/CTypes marshalling, or Nouveau compute support
 
 ## Wi-Fi
 
