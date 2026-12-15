@@ -262,3 +262,24 @@ Gate:
 - Establish a CPU and GF119 control before claiming GTX 970 acceleration.
 - Benchmark it as a separate architecture before using it to validate GF119 kernels.
 
+## Future hardware stage - newer Intel integrated graphics
+
+A later, lower-priority stage will target Intel HD Graphics on the newer i7 system.
+
+Work:
+
+- Inventory exact CPU, GPU generation, memory configuration, PCIe-independent iGPU mode, driver, and compute APIs.
+- Prefer standard OpenCL, SYCL/oneAPI, Vulkan compute, or Mesa GPGPU paths over proprietary assumptions.
+- Establish the actual shared-memory bandwidth and allocation behavior.
+- Benchmark tiny GEMV, dot-product, classifier, and generate-and-check workloads.
+- Compare CPU-only and iGPU operator placement.
+- Treat memory bandwidth and shared RAM contention as first-class bottlenecks.
+
+Acceptance gate:
+
+- Hardware compute is confirmed independently of llvmpipe or CPU fallback.
+- Correct operator output matches CPU reference output.
+- iGPU placement produces a measurable or operationally useful benefit.
+- Thermal, memory-pressure, and end-to-end latency are reported.
+- The iGPU remains optional; GF119 and GTX 970 cluster nodes are not required to depend on it.
+

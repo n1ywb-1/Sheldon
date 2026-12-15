@@ -37,6 +37,12 @@
    - health and thermal reporting
    - graceful degradation
 
+## Hardware tier
+
+1. GF119/NVD9: compatibility and custom-kernel baseline.
+2. GTX 970: stronger modern CUDA/classic discrete-GPU stage after PSU repair.
+3. Intel integrated graphics: optional final shared-memory compute stage on the newer i7.
+
 ## Initial control loop
 
 ```text
