@@ -11,3 +11,5 @@ __pycache__/
 build/
 dist/
 .deps/
+*.deb
+scripts/probe_nouveau_compute
