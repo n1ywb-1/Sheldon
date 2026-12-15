@@ -237,3 +237,28 @@ Acceptance gate:
 - Transfer cost, VRAM, and PCIe bandwidth are visible.
 - Cluster uses useful work and thermal shutdown even when idle.
 
+## Future hardware stage - GTX 970
+
+After the GF119/NVD9 baseline is stable, evaluate a GeForce GTX 970.
+
+Current status:
+
+- Maxwell-era GPU.
+- Commonly 4 GiB VRAM.
+- The existing host has a dead PSU and is not currently under test.
+- It is a future cluster node, not a prerequisite for GF119 success.
+
+Test value:
+
+- likely CUDA and Vulkan/OpenCL compatibility;
+- substantially more VRAM and compute than GF119;
+- modern runtime and quantized-model deployment baseline;
+- heterogeneous-node scaling and fallback measurement.
+
+Gate:
+
+- Add the GTX 970 only after the dead PSU is repaired or replaced.
+- Inventory its exact PCI ID, VRAM, BIOS, PCIe slot, PSU, cooling, and driver state.
+- Establish a CPU and GF119 control before claiming GTX 970 acceleration.
+- Benchmark it as a separate architecture before using it to validate GF119 kernels.
+
