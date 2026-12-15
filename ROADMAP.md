@@ -29,6 +29,55 @@ Work:
 - Inventory OpenGL, Vulkan, OpenCL, CUDA, Nouveau, and proprietary driver availability.
 - Identify exact NVIDIA 390.x and CUDA 8 compatibility.
 - Test whether a device is CPU fallback, llvmpipe, or hardware-backed.
+- Inspect every available driver route and create a gap matrix:
+  - Nouveau kernel/DRM/Mesa implementation.
+  - NVIDIA proprietary legacy 390.x.
+  - NVIDIA proprietary 470/535 and their supported GPU subset.
+  - CUDA 8 and compatible CUDA runtimes/toolchains.
+  - Proprietary OpenCL and CUDA interoperability.
+  - Mesa/OpenGL compute, EGL/GBM and GLES compute.
+  - NVK/Vulkan, Zink, Clover, Rusticl, OpenCL C compatibility.
+  - LLVM, Mesa, libdrm, Nouveau, and kernel source revisions.
+- Statistically analyze source for:
+  - NVD9/GF119 chip coverage.
+  - missing compute engines and push-buffer support.
+  - OpenCL or compute API blockers.
+  - memory, DMA, synchronization, and PCIe implementation gaps.
+  - ABI and kernel-compatibility requirements.
+- Inspect binary-only proprietary drivers only through safe, read-only or disposable-environment methods.
+- Extract or preserve actionable evidence such as supported device IDs, compute capability, driver version, CUDA/OpenCL device names, API tables, firmware paths, and exported symbols.
+- Reverse engineer binary drivers only for compatibility analysis or interoperability work that does not bypass licensing, copy protection, or access controls.
+
+## Phase 1A - Binary and source gap analysis
+
+Create a matrix for every candidate implementation.
+
+Columns:
+
+- source type: open source, binary, firmware, shim, or patch.
+- license and redistribution constraint.
+- target kernel, libc, compiler, and CUDA versions.
+- target architecture and compute capability.
+- GF119/NVS 4200M device support.
+- exposed API and device name.
+- memory model and VRAM limit.
+- compute shader or kernel execution support.
+- DMA and synchronization support.
+- PCIe and suspend/resume behavior.
+- known lockup or numerical-correctness risk.
+- effort to test, patch, port, or wrap.
+- value to the Sheldon runtime.
+
+Binary-driver evidence should come from a recoverable snapshot:
+
+1. Package inventory and checksums.
+2. ELF headers, dynamic dependencies, symbols, version strings, strings, and notes.
+3. Exported OpenCL/CUDA library interfaces.
+4. Device IDs and architecture tables.
+5. Disassembly around device rejection or API dispatch only when licensed source is unavailable.
+6. Compare behavior in a VM, container, older host, or spare boot environment.
+
+No binary patch is applied to the host before it is analyzed in a disposable environment and its licensing/driver ABI is understood.
 
 Acceptance gate:
 

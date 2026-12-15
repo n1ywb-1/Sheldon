@@ -25,8 +25,11 @@
 - GPU runtime power state can suspend; EGL wake changes it to `active`
 - NVD9 OpenGL 4.3/ES 3.1 renderer is exposed through EGL/Nouveau
 - An initial GLES 3.1 compute shader compiled and linked on NVD9
-- The first SSBO dispatch returned `GL_INVALID_OPERATION (0x502)`
-- The failure is not yet assigned to shader support, SSBO support, EGL/CTypes marshalling, or Nouveau compute support
+- The first Python ctypes probe dispatched and returned `GL_INVALID_OPERATION (0x502)` after a buffer-marshalling issue
+- A native C EGL/GLES 3.1 probe with explicit DRI_PRIME selection passed on NVD9
+- The native probe compared 1,024 values with exact CPU reference values
+- Twenty consecutive native probe runs passed
+- This proves hardware-backed NVD9 execution, but not yet efficient GEMV or LLM kernels
 
 ## Wi-Fi
 

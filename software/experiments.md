@@ -63,6 +63,35 @@ Next isolation steps:
 3. Verify the compute shader build in native C instead of Python ctypes.
 4. Test Mesa matrix and shader output without installing a proprietary driver.
 
+Native C status: **PASS**. The native EGL/GLES 3.1 probe passed all 1,024-element exact comparisons across 20 repetitions.
+
+## Experiment S3B - Driver gap analysis
+
+Produce source and binary matrices for:
+
+- Nouveau + Mesa OpenGL/GLES.
+- NVK/Vulkan.
+- Zink.
+- Clover/Rusticl.
+- NVIDIA 390.157 and CUDA 8.
+- NVIDIA 470/535 as compatibility controls.
+- Any available legacy proprietary OpenCL package.
+- Vendor and third-party Fermi inference patches.
+
+For each route record:
+
+- exact package/source revision.
+- license.
+- architecture support.
+- GF119 device recognition.
+- kernel ABI.
+- exposed compute API.
+- memory and DMA support.
+- shader or kernel support.
+- numerical correctness.
+- lockup or suspension risk.
+- patch/integration effort.
+
 ## Experiment S4 - Tiny classifier
 
 Train or distill a tiny binary classifier on labeled command output.
